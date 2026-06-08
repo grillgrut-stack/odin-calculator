@@ -23,7 +23,7 @@ let inputTwo;
 
 let operator;
 
-function operate (inputOne, inputTwo, operator)
+function operate (inputOne, operator, inputTwo)
 {
     switch (operator)
     {
@@ -58,4 +58,20 @@ btnClear = document.querySelector(".clear");
 
 btnClear.addEventListener("click", (e) => {
     displayText.textContent = "";
+});
+
+
+btnEqual = document.querySelector(".equal");
+
+btnEqual.addEventListener("click", (e) => {
+    let text = displayText.textContent.split("");
+    
+    let middle; 
+
+    for (let i = 0; i < text.length; i++)
+    {
+        inputOne += text[i];
+    }
+
+    displayText.textContent = inputOne;
 });

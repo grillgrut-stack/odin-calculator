@@ -1,0 +1,22 @@
+#outerShell 
+{
+    display: flex;
+    flex-direction: column;
+    width: 700px;
+    height: 900px;
+    border: 1px solid black;
+}
+
+#display 
+{
+    border: 1px solid black;
+    width: auto;
+    height: 100px;
+}
+
+#buttons
+{
+    border: 1px solid black;
+    flex-grow: 1;
+}
+

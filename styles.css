@@ -20,3 +20,26 @@
     flex-grow: 1;
 }
 
+#numbers
+{
+    border: 5px solid pink;
+    width: 550px;
+    height: 550px;
+}
+
+.row
+{
+    
+    display: flex;
+    height: 183.33px;
+   
+}
+
+.row div
+{
+    
+    flex-grow: 1;
+    text-align: center;
+    align-self: center;
+    
+}

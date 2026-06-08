@@ -3,7 +3,6 @@
     display: flex;
     flex-direction: column;
     width: 700px;
-    height: 900px;
     border: 1px solid black;
 }
 
@@ -23,7 +22,6 @@
 #numbers
 {
     width: 550px;
-    height: px;
 }
 
 .row
@@ -32,45 +30,47 @@
     height: 208.33px;
 }
 
-.row div
+.row button
 {
     font-size: 50px;
     flex-grow: 1;
-    text-align: center;
-    align-self: center;
 }
 
 #bottomButtons
 {
     display: flex;
-    height: 120px;
-    justify-content: center;
-    align-items: center;
-
 }
 
-#bottomButtons div
+#bottomButtons button
 {
     font-size: 50px;
-    padding-left: 250px;
+    flex-grow: 1;
+}
+
+#bottomButtons .zero
+{
+    flex-grow: 34;
 }
 
 #leftSide 
 {
     display: flex;
-    align-items: center;
 }
 
 #operators
 {
+    display: flex;
+    flex-direction: column;
     flex-grow: 1;
 }
 
-#operators div 
+#operators button
 {
     font-size: 50px;
     text-align: center;
     align-content: center;
     height: 125px;
 }
+
+
 

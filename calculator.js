@@ -41,3 +41,21 @@ function operate (inputOne, inputTwo, operator)
             break;
     }
 };
+
+displayText = document.getElementById("display");
+
+buttons = document.querySelectorAll("button");
+
+buttons.forEach(function (i) 
+{
+    i.addEventListener("click", function() {
+        displayText.textContent += i.textContent;
+    });
+})
+
+
+btnClear = document.querySelector(".clear");
+
+btnClear.addEventListener("click", (e) => {
+    displayText.textContent = "";
+});

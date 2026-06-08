@@ -55,13 +55,22 @@
     padding-left: 250px;
 }
 
-#operators
-{
-    flex-grow: 1;
-    border: 1px black solid;
-}
-
 #leftSide 
 {
     display: flex;
+    align-items: center;
 }
+
+#operators
+{
+    flex-grow: 1;
+}
+
+#operators div 
+{
+    font-size: 50px;
+    text-align: center;
+    align-content: center;
+    height: 125px;
+}
+

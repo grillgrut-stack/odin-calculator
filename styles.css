@@ -11,7 +11,7 @@
 {
     border: 1px solid black;
     width: auto;
-    height: 100px;
+    height: 150px;
 }
 
 #buttons
@@ -22,24 +22,36 @@
 
 #numbers
 {
-    border: 5px solid pink;
     width: 550px;
-    height: 550px;
+    height: px;
 }
 
 .row
 {
-    
     display: flex;
-    height: 183.33px;
-   
+    height: 208.33px;
 }
 
 .row div
 {
-    
+    font-size: 50px;
     flex-grow: 1;
     text-align: center;
     align-self: center;
+}
+
+#bottomButtons
+{
+    display: flex;
+    border: 1px black solid;
+    height: 120px;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#bottomButtons div
+{
+    font-size: 50px;
     
 }

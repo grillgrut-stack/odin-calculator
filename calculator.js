@@ -7,7 +7,7 @@ let boolEqual = false;
 btnEqual = document.querySelector(".equal");
 displayText = document.getElementById("display");
 buttons = document.querySelectorAll("button");
-btnPlus = document.querySelectorAll (".op")
+btnOp = document.querySelectorAll (".op")
 
 const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
@@ -34,7 +34,7 @@ function divide (intOne, intTwo)
    {
     return "YOU MUSN'T DIVIDE BY ZERO";
    }
-    return intOne /= intTwo;
+    return Math.round((intOne /= intTwo) * 10) / 10;
 };
 
 function operate (inputOne, operator, inputTwo)
@@ -124,7 +124,7 @@ btnEqual.addEventListener("click", (e) => {
     boolEqual = true;
 });
 
-btnPlus.forEach(function (i) 
+btnOp.forEach(function (i) 
 {
     i.addEventListener("click", () => {
             count++;

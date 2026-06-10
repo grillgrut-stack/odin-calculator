@@ -94,22 +94,24 @@ btnClear.addEventListener("click", (e) => {
     inputOne = "";
     inputTwo = "";
     operator = "";
+    count = 0;
 
 });
 
 btnEqual = document.querySelector(".equal");
 
+let count = 0;
+
 btnEqual.addEventListener("click", (e) => {
+    count = 0;
     let text = displayText.textContent.split("");
-
+    clearInputs();
     getInputs(text);
-
     displayText.textContent = operate(inputOne, operator, inputTwo);
 });
 
-
 btnPlus = document.querySelectorAll (".op")
-let count = 0;
+
 
 btnPlus.forEach(function (i) 
 {

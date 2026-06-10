@@ -1,5 +1,6 @@
 function add (intOne, intTwo) 
 {
+
     return intOne += intTwo;
 };
 
@@ -18,17 +19,22 @@ function divide (intOne, intTwo)
     return intOne /= intTwo;
 };
 
-let inputOne;
-let inputTwo;
+let inputOne = "";
+let inputTwo = "";
 
-let operator;
+let operator = "";
 
 function operate (inputOne, operator, inputTwo)
 {
+    let complete;
+    
+
+
+
     switch (operator)
     {
         case "+":
-            add (inputOne, inputTwo);
+            return complete = add (inputOne, inputTwo);
             break;
         case "-":
             subtract (inputOne, inputTwo);
@@ -58,6 +64,10 @@ btnClear = document.querySelector(".clear");
 
 btnClear.addEventListener("click", (e) => {
     displayText.textContent = "";
+    inputOne = "";
+    inputTwo = "";
+    operator = "";
+
 });
 
 
@@ -66,12 +76,23 @@ btnEqual = document.querySelector(".equal");
 btnEqual.addEventListener("click", (e) => {
     let text = displayText.textContent.split("");
     
-    let middle; 
-
     for (let i = 0; i < text.length; i++)
     {
+        if (text[i] === "+" || text[i] === "-" || text[i] === "*" || text[i] === "/")
+        {
+            operator = text[i];
+            for (let z = i+1; z < text.length-1; z++)
+            {
+                inputTwo += text[z];
+            }
+            break;
+        }
+
         inputOne += text[i];
+        
     }
 
-    displayText.textContent = inputOne;
+    displayText.textContent = operate(inputOne, operator, inputTwo);
+
+    
 });

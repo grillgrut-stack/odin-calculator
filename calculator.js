@@ -1,3 +1,17 @@
+let inputOne = "";
+let inputTwo = "";
+let count = 0;
+let operator = "";
+let boolEqual = false;
+
+btnEqual = document.querySelector(".equal");
+displayText = document.getElementById("display");
+buttons = document.querySelectorAll("button");
+btnPlus = document.querySelectorAll (".op")
+
+const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+
 function add (intOne, intTwo) 
 {
 
@@ -22,18 +36,6 @@ function divide (intOne, intTwo)
    }
     return intOne /= intTwo;
 };
-
-let inputOne = "";
-let inputTwo = "";
-let count = 0;
-let operator = "";
-let boolEqual = false;
-
-btnEqual = document.querySelector(".equal");
-displayText = document.getElementById("display");
-buttons = document.querySelectorAll("button");
-btnPlus = document.querySelectorAll (".op")
-
 
 function operate (inputOne, operator, inputTwo)
 {
@@ -90,6 +92,14 @@ function clearInputs ()
 buttons.forEach(function (i) 
 {
     i.addEventListener("click", function() {
+        console.log(boolEqual);
+
+        if ((boolEqual === true) && (digits.includes(i.textContent)))
+        {
+            displayText.textContent = "";
+            boolEqual = false;
+        }
+
         displayText.textContent += i.textContent;
     });
 })
@@ -111,6 +121,7 @@ btnEqual.addEventListener("click", (e) => {
     clearInputs();
     getInputs(text);
     displayText.textContent = operate(inputOne, operator, inputTwo);
+    boolEqual = true;
 });
 
 btnPlus.forEach(function (i) 

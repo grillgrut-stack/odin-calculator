@@ -16,12 +16,16 @@ function multiply (intOne, intTwo)
 
 function divide (intOne, intTwo) 
 {
+   if (intTwo === 0)
+   {
+    return "YOU MUSN'T DIVIDE BY ZERO";
+   }
     return intOne /= intTwo;
 };
 
 let inputOne = "";
 let inputTwo = "";
-
+let count = 0;
 let operator = "";
 
 function operate (inputOne, operator, inputTwo)
@@ -83,7 +87,19 @@ buttons = document.querySelectorAll("button");
 buttons.forEach(function (i) 
 {
     i.addEventListener("click", function() {
+
+        console.log("Count = " + count);
+        if (count !== 2) 
+        {
         displayText.textContent += i.textContent;
+        }
+        else 
+        {
+            displayText.textContent = "";
+            displayText.textContent += i.textContent;
+            count = 0;
+        }
+        
     });
 })
 
@@ -100,7 +116,7 @@ btnClear.addEventListener("click", (e) => {
 
 btnEqual = document.querySelector(".equal");
 
-let count = 0;
+
 
 btnEqual.addEventListener("click", (e) => {
     count = 0;
@@ -108,6 +124,7 @@ btnEqual.addEventListener("click", (e) => {
     clearInputs();
     getInputs(text);
     displayText.textContent = operate(inputOne, operator, inputTwo);
+    count = 2;
 });
 
 btnPlus = document.querySelectorAll (".op")

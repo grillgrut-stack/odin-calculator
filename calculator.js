@@ -50,7 +50,8 @@ function operate (inputOne, operator, inputTwo)
     return complete;
 };
 
-function getInputs (text) {
+function getInputs (text) 
+{
 
         for (let i = 0; i < text.length; i++)
         {
@@ -68,7 +69,12 @@ function getInputs (text) {
         return inputOne, inputTwo, operator
 }
 
-
+function clearInputs () 
+{
+    inputOne = "";
+    inputTwo = "";
+    operator = "";
+}
 
 displayText = document.getElementById("display");
 
@@ -81,7 +87,6 @@ buttons.forEach(function (i)
     });
 })
 
-
 btnClear = document.querySelector(".clear");
 
 btnClear.addEventListener("click", (e) => {
@@ -92,14 +97,6 @@ btnClear.addEventListener("click", (e) => {
 
 });
 
-btnPlus = document.querySelector(".plus");
-
-btnPlus.addEventListener("click", (e) => {
-    
-});
-
-
-
 btnEqual = document.querySelector(".equal");
 
 btnEqual.addEventListener("click", (e) => {
@@ -108,6 +105,45 @@ btnEqual.addEventListener("click", (e) => {
     getInputs(text);
 
     displayText.textContent = operate(inputOne, operator, inputTwo);
+});
 
-    
+
+btnPlus = document.querySelectorAll (".op")
+let count = 0;
+
+btnPlus.forEach(function (i) 
+{
+    i.addEventListener("click", () => {
+            count++;
+            if (count > 1)
+            {
+                clearInputs();
+
+                let text = displayText.textContent.split("");
+
+                getInputs(text);
+
+                displayText.textContent = operate(inputOne, operator, inputTwo);
+
+                console.log(operator);
+
+                operator = i.textContent;
+                switch (operator) 
+                {
+                    case "+":
+                        displayText.textContent = displayText.textContent + "+"
+                        break;
+                    case "-":
+                        displayText.textContent = displayText.textContent + "-"
+                        break;
+                    case "x":
+                        displayText.textContent = displayText.textContent + "x"
+                        break;
+                    case "/":
+                        displayText.textContent = displayText.textContent + "/"
+                        break;
+                }
+                count = 1;
+            }
+        });
 });

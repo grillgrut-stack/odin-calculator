@@ -27,25 +27,27 @@ let operator = "";
 function operate (inputOne, operator, inputTwo)
 {
     let complete;
-    
-
+    inputOne = parseInt(inputOne);
+    inputTwo = parseInt(inputTwo);
 
 
     switch (operator)
     {
         case "+":
-            return complete = add (inputOne, inputTwo);
+            complete = add (inputOne, inputTwo);
             break;
         case "-":
-            subtract (inputOne, inputTwo);
+            complete = subtract (inputOne, inputTwo);
             break;
         case "x":
-            multiply (inputOne, inputTwo);
+            complete = multiply (inputOne, inputTwo);
             break;
         case "/":
-            divide (inputOne, inputTwo);
+            complete = divide (inputOne, inputTwo);
             break;
     }
+
+    return complete;
 };
 
 displayText = document.getElementById("display");
@@ -78,7 +80,7 @@ btnEqual.addEventListener("click", (e) => {
     
     for (let i = 0; i < text.length; i++)
     {
-        if (text[i] === "+" || text[i] === "-" || text[i] === "*" || text[i] === "/")
+        if (text[i] === "+" || text[i] === "-" || text[i] === "x" || text[i] === "/")
         {
             operator = text[i];
             for (let z = i+1; z < text.length-1; z++)

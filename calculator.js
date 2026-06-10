@@ -50,6 +50,26 @@ function operate (inputOne, operator, inputTwo)
     return complete;
 };
 
+function getInputs (text) {
+
+        for (let i = 0; i < text.length; i++)
+        {
+            if (text[i] === "+" || text[i] === "-" || text[i] === "x" || text[i] === "/")
+            {
+                operator = text[i];
+                for (let z = i+1; z < text.length-1; z++)
+                {
+                    inputTwo += text[z];
+                }
+                break;
+            }
+            inputOne += text[i];
+        }
+        return inputOne, inputTwo, operator
+}
+
+
+
 displayText = document.getElementById("display");
 
 buttons = document.querySelectorAll("button");
@@ -72,27 +92,20 @@ btnClear.addEventListener("click", (e) => {
 
 });
 
+btnPlus = document.querySelector(".plus");
+
+btnPlus.addEventListener("click", (e) => {
+    
+});
+
+
 
 btnEqual = document.querySelector(".equal");
 
 btnEqual.addEventListener("click", (e) => {
     let text = displayText.textContent.split("");
-    
-    for (let i = 0; i < text.length; i++)
-    {
-        if (text[i] === "+" || text[i] === "-" || text[i] === "x" || text[i] === "/")
-        {
-            operator = text[i];
-            for (let z = i+1; z < text.length-1; z++)
-            {
-                inputTwo += text[z];
-            }
-            break;
-        }
 
-        inputOne += text[i];
-        
-    }
+    getInputs(text);
 
     displayText.textContent = operate(inputOne, operator, inputTwo);
 

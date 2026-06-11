@@ -44,6 +44,18 @@ function operate (inputOne, operator, inputTwo)
     inputTwo = parseInt(inputTwo);
 
 
+    if(Number.isNaN(inputTwo) && (operator === "+" || operator === "-"))
+    {
+        inputTwo = 0 ;
+    }
+    else if (Number.isNaN(inputTwo) && (operator === "x" || operator === "/")) 
+    {
+        inputTwo = 1;
+    }
+
+        console.log(inputOne);
+    console.log(inputTwo);
+
     switch (operator)
     {
         case "+":
@@ -91,11 +103,13 @@ function clearInputs ()
 
 buttons.forEach(function (i) 
 {
-    i.addEventListener("click", function() {
-        console.log(boolEqual);
+    i.addEventListener("click", function() 
+    {
+        
 
         if ((boolEqual === true) && (digits.includes(i.textContent)))
         {
+            console.log(boolEqual);
             displayText.textContent = "";
             boolEqual = false;
         }
@@ -106,7 +120,8 @@ buttons.forEach(function (i)
 
 btnClear = document.querySelector(".clear");
 
-btnClear.addEventListener("click", (e) => {
+btnClear.addEventListener("click", (e) => 
+{
     displayText.textContent = "";
     inputOne = "";
     inputTwo = "";
@@ -115,48 +130,51 @@ btnClear.addEventListener("click", (e) => {
 
 });
 
-btnEqual.addEventListener("click", (e) => {
+btnEqual.addEventListener("click", (e) => 
+{
     count = 0;
     let text = displayText.textContent.split("");
     clearInputs();
     getInputs(text);
     displayText.textContent = operate(inputOne, operator, inputTwo);
+    // Make an if statement for the inputTwo to check if it is empty and then clear it for number 2
     boolEqual = true;
 });
 
 btnOp.forEach(function (i) 
 {
-    i.addEventListener("click", () => {
-            count++;
-            if (count > 1)
+    i.addEventListener("click", () => 
+    {
+        count++;
+        boolEqual = false;
+        if (count > 1)
+        {
+            
+            clearInputs();
+
+            let text = displayText.textContent.split("");
+
+            getInputs(text);
+
+            displayText.textContent = operate(inputOne, operator, inputTwo);
+
+            operator = i.textContent;
+            switch (operator) 
             {
-                clearInputs();
-
-                let text = displayText.textContent.split("");
-
-                getInputs(text);
-
-                displayText.textContent = operate(inputOne, operator, inputTwo);
-
-                console.log(operator);
-
-                operator = i.textContent;
-                switch (operator) 
-                {
-                    case "+":
-                        displayText.textContent = displayText.textContent + "+"
-                        break;
-                    case "-":
-                        displayText.textContent = displayText.textContent + "-"
-                        break;
-                    case "x":
-                        displayText.textContent = displayText.textContent + "x"
-                        break;
-                    case "/":
-                        displayText.textContent = displayText.textContent + "/"
-                        break;
-                }
-                count = 1;
+                case "+":
+                    displayText.textContent = displayText.textContent + "+"
+                    break;
+                case "-":
+                    displayText.textContent = displayText.textContent + "-"
+                    break;
+                case "x":
+                    displayText.textContent = displayText.textContent + "x"
+                    break;
+                case "/":
+                    displayText.textContent = displayText.textContent + "/"
+                    break;
             }
-        });
+            count = 1;
+        }
+    });
 });
